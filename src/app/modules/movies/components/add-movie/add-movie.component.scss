@@ -1,0 +1,9 @@
+@use 'abstracts/functions';
+
+label {
+  margin-right: functions.to-rem(10px);
+}
+
+div + input {
+  margin-top: functions.to-rem(10px);
+}

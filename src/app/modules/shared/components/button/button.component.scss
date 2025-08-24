@@ -1,0 +1,40 @@
+@use 'abstracts/functions';
+@use 'abstracts/variables';
+
+button {
+  position: relative;
+  padding: functions.to-rem(10px) functions.to-rem(15px) functions.to-rem(8px);
+  display: inline-block;
+  font-family: variables.$font-proxima;
+  font-size: functions.to-rem(16px);
+  font-weight: 600;
+  line-height: 1.18;
+  text-align: center;
+  vertical-align: bottom;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  color: variables.$color-text;
+  background-color: transparent;
+  border-width: 1px;
+  border-style: solid;
+  border-color: variables.$color-border;
+  border-radius: 4px;
+  box-shadow: none;
+  transition: 0.2s ease-out 0s;
+  transition-property: background-color, border-color;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: background-color, border-color;
+
+  &:hover,
+  &:focus {
+    border-color: variables.$color-primary;
+  }
+
+  &.small {
+    padding: functions.to-rem(7px) functions.to-rem(10px) functions.to-rem(5px);
+  }
+}

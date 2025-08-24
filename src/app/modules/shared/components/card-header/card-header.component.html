@@ -1,0 +1,11 @@
+<ng-template [ngIf]="isEditing" [ngIfElse]="heading">
+  <ng-content></ng-content>
+</ng-template>
+
+<ng-template #heading>
+  <app-heading
+    [h]="3"
+    [text]="title"
+    mode="bordered bordered_3"
+  ></app-heading>
+</ng-template>

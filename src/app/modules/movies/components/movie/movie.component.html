@@ -1,0 +1,60 @@
+<form [formGroup]="formGroup">
+  <app-card>
+    <app-card-header
+      [title]="movie.name"
+      [isEditing]="isEditing"
+    >
+      <div>
+        <label for="{{ 'movie_' + movie.id + 'name' }}">Имя</label>
+      </div>
+
+      <input
+        id="{{ 'movie_' + movie.id + 'name' }}"
+        formControlName="name"
+      />
+    </app-card-header>
+
+    <div class="card-body">
+      <ng-template [ngIf]="isEditing" [ngIfElse]="cardBodyNoEditing">
+        <label for="{{ 'movie_' + movie.id + 'isOnline' }}">Онлайн:</label>
+
+        <input
+          type="checkbox"
+          id="{{ 'movie_' + movie.id + 'isOnline' }}"
+          formControlName="isOnline"
+        />
+      </ng-template>
+    </div>
+
+    <div class="card-actions">
+      <app-button
+        (click)="deleteMovie(movie.id)"
+        size="small"
+      >
+        Удалить
+      </app-button>
+
+      <ng-template [ngIf]="isEditing" [ngIfElse]="actionsNoEditing">
+        <app-button
+          (click)="saveMovie()"
+          size="small"
+        >
+          Сохранить
+        </app-button>
+      </ng-template>
+    </div>
+  </app-card>
+</form>
+
+<ng-template #cardBodyNoEditing>
+  Онлайн: {{ movie.isOnline ? 'Да' : 'Нет' }}
+</ng-template>
+
+<ng-template #actionsNoEditing>
+  <app-button
+    (click)="toggleEditing()"
+    size="small"
+  >
+    Редактировать
+  </app-button>
+</ng-template>

@@ -1,0 +1,42 @@
+<app-container mode="center">
+  <header>
+    <app-heading
+      [h]="2"
+      text="Топ фильмов по версии бабы Кати"
+      mode="bordered bordered_2"
+    ></app-heading>
+
+    <div class="toolbar">
+      <div class="search">
+        <input
+          [formControl]="searchControl"
+          placeholder="Поиск"
+        />
+      </div>
+
+      <app-button
+        (click)="toggleAdding()"
+      >
+        Добавить фильм
+      </app-button>
+    </div>
+  </header>
+
+  <ng-template [ngIf]="isAdding">
+    <div class="new">
+      <app-add-movie
+        (valueChanged)="addMovie($event)"
+      ></app-add-movie>
+    </div>
+  </ng-template>
+</app-container>
+
+<app-container mode="full">
+  <ul>
+    <li *ngFor="let item of list; trackBy: trackByFn">
+      <app-movie
+        [movie]="item"
+      ></app-movie>
+    </li>
+  </ul>
+</app-container>

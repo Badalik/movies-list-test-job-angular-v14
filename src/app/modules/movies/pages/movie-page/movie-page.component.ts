@@ -1,0 +1,16 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+
+import { MOVIE_TOKEN, moviePageProviders } from './movie-page.providers';
+
+@Component({
+  selector: 'app-movie-page',
+  providers: moviePageProviders,
+  templateUrl: './movie-page.component.html',
+  styleUrls: ['./movie-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class MoviePageComponent {
+
+  protected movie$ = inject(MOVIE_TOKEN);
+
+}
